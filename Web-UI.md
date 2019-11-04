@@ -1,0 +1,1 @@
+![Screenshot of the Web UI](https://user-images.githubusercontent.com/19149680/68165136-e2e24880-ff5e-11e9-8f93-e03b5f63ad14.png)
