@@ -1,4 +1,4 @@
 ## Global Endpoints
-* Get state: `GET /rest/state`
+* [Get state](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/getstate.md): `GET /rest/state`
 
 ## Simulation specific endpoints
