@@ -1,5 +1,12 @@
 ## Global Endpoints
 * [Heartbeat](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/ping.md): `GET /rest/ping`
-* [Get state](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/getstate.md): `GET /rest/state`
+* [Get State](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/getstate.md): `GET /rest/state`
+* [Clear Simulation Data](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/clear.md): `GET /rest/clear`
+* [Prepare Simulation](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/prepare.md): `GET /rest/prepare`
 
 ## Simulation specific endpoints
+In the following {id} stands for the ID of the prepared simulation. This ID is obtained by calling the end point for "Prepare Simulation". 
+
+* 
+
+## Common Request Order
