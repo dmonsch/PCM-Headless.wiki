@@ -10,5 +10,9 @@ In the following {id} stands for the ID of the prepared simulation. This ID is o
 * [Get State](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/spec/state.md): `GET /rest/{id}/state`
 * [Clear Simulation Data](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/spec/clear.md): `GET /rest/{id}/clear`
 * [Get Simulation Results](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/spec/results.md): `GET /rest/{id}/results`
+* [Start Simulation](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/spec/start.md): `GET /rest/{id}/start`
+
+* [Add Model to the Simulation](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/spec/set_type.md): `POST /rest/{id}/set/{type}`
+* [Set Simulation Configuration](https://github.com/dmonsch/PCM-Headless/blob/master/documentation/spec/set_config.md): `POST /rest/{id}/set/config`
 
 ## Common Request Order
