@@ -133,4 +133,73 @@ if (client.isReachable(3000)) {
 ```
 
 ## Using the REST interface directly
-TODO
+As an example, we implemented a small Python library that shows how to use the REST interface properly. However, it only supports a few functions and is intended more for demonstration purposes and not for use in production.
+
+```python
+import requests
+
+class HeadlessPCM:
+    def __init__(self, url):
+        self.url = url
+        
+    def isReachable(self):
+        try:
+            response = requests.get(self.url + "/rest/ping")
+            return response.status_code == 200
+        except:
+            return False
+        
+    def prepareSimulation(self):
+        return Simulation(self.url, requests.get(self.url + "/rest/prepare").text)
+          
+class Simulation:
+    def __init__(self, url, id):
+        self.url = url
+        self.id = id
+    
+    def startSimulation(self):
+        requests.get(self.url + "/rest/" + self.id + "/start")
+        
+    def setRepository(self, file):
+        self.setFile("repository", file)
+        
+    def setSystem(self, file):
+        self.setFile("system", file)
+        
+    def setUsageModel(self, file):
+        self.setFile("usagemodel", file)
+    
+    def setAllocation(self, file):
+        self.setFile("allocation", file)
+        
+    def setResourceEnvironment(self, file):
+        self.setFile("resourceenv", file)
+    
+    def setMonitorRepository(self, file):
+        self.setFile("monitor", file)
+        
+    def setAdditional(self, file):
+        self.setFile("addit", file)
+        
+    def setFile(self, type, model):
+        result = requests.post(self.url + "/rest/" + self.id + "/set/" + type, files = dict(file = open(model, 'rb')))
+```
+
+The use of this library could look like this:
+```python
+client = HeadlessPCM("http://127.0.0.1:8080")
+if (client.isReachable()):
+    sim = client.prepareSimulation()
+    
+    sim.setRepository("examples/cocome/cocome.repository")
+    sim.setSystem("examples/cocome/cocome.system")
+    sim.setUsageModel("examples/cocome/cocome.usagemodel")
+    sim.setAllocation("examples/cocome/cocome.allocation")
+    sim.setResourceEnvironment("examples/cocome/cocome.resourceenvironment")
+    sim.setMonitorRepository("examples/cocome/cocome_gen.monitorrepository")
+    
+    sim.setAdditional("examples/cocome/cocome_gen.measuringpoint")
+    sim.setAdditional("examples/cocome/cocomeTypes.repository")
+    
+    sim.startSimulation()
+```
